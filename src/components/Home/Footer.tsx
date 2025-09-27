@@ -1,109 +1,258 @@
 import React from "react";
-import { FaFacebookF, FaTwitter, FaLinkedinIn } from "react-icons/fa";
+import { motion } from "framer-motion";
+import type { Variants } from "framer-motion";
+import { 
+  FaFacebookF, 
+  FaTwitter, 
+  FaLinkedinIn, 
+  FaInstagram,
+  FaGithub,
+  FaRobot
+} from "react-icons/fa";
 import { MdEmail, MdPhone, MdLocationOn } from "react-icons/md";
+import { HiSparkles } from "react-icons/hi2";
 
 const Footer: React.FC = () => {
+  // Animation variants
+  const footerVariants: Variants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.8,
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+      },
+    },
+  };
+
+  const socialIcons = [
+    { icon: FaFacebookF, href: "#", color: "#1877F2", label: "Facebook" },
+    { icon: FaTwitter, href: "#", color: "#1DA1F2", label: "Twitter" },
+    { icon: FaLinkedinIn, href: "#", color: "#0A66C2", label: "LinkedIn" },
+    { icon: FaInstagram, href: "#", color: "#E4405F", label: "Instagram" },
+    { icon: FaGithub, href: "#", color: "#333333", label: "GitHub" },
+  ];
+
+  const navigationLinks = [
+    { name: "Home", href: "#home" },
+    { name: "Services", href: "#services" },
+    { name: "Technologies", href: "#technologies" },
+    { name: "Projects", href: "#projects" },
+    { name: "Experts", href: "#experts" },
+    { name: "Careers", href: "#careers" },
+    { name: "About Us", href: "#about" },
+    { name: "Contact", href: "#contact" },
+  ];
+
+  const contactInfo = [
+    { icon: MdEmail, text: "connect@codixlysolutions.in", href: "mailto:connect@codixlysolutions.in" },
+    { icon: MdPhone, text: "+91 863 017 2681", href: "tel:+918630172681" },
+    { icon: MdLocationOn, text: "Ahmedabad, Gujarat, India", href: "#" },
+  ];
+
   return (
-    <footer className="bg-[#0f172a] text-gray-300 pt-12 pb-6 px-6 md:px-12 lg:px-20">
-      {/* Top Section */}
-      <div className="flex flex-col items-center text-center md:flex-row md:justify-between md:text-left">
-        {/* Logo and Name */}
-        <div className="mb-6 md:mb-0">
-          <div className="flex items-center justify-center md:justify-start space-x-2">
-            <div className="bg-blue-500 p-2 rounded-lg">
-              {/* Placeholder for Logo */}
-              <span className="text-white font-bold">✦</span>
+    <motion.footer 
+      className="bg-[#1a1d29] text-white pt-16 pb-8 px-6 md:px-16 lg:px-24 relative overflow-hidden"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={footerVariants}
+    >
+      {/* Background Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#252a3a]/20 via-transparent to-[#4f7df3]/5"></div>
+      
+      {/* Floating Particles */}
+      <div className="absolute top-10 right-10 w-2 h-2 bg-[#4f7df3] rounded-full opacity-30 animate-pulse"></div>
+      <div className="absolute bottom-20 left-10 w-1 h-1 bg-[#8b5cf6] rounded-full opacity-40 animate-pulse"></div>
+      <div className="absolute top-1/2 right-1/4 w-1.5 h-1.5 bg-[#06b6d4] rounded-full opacity-25 animate-pulse"></div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Top Section */}
+        <motion.div 
+          className="grid grid-cols-1 lg:grid-cols-4 gap-12 mb-12"
+          variants={itemVariants}
+        >
+          {/* Company Info */}
+          <div className="lg:col-span-2">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="relative">
+                <div className="bg-gradient-to-r from-[#4f7df3] to-[#8b5cf6] p-3 rounded-xl shadow-lg">
+                  <FaRobot className="text-2xl text-white" />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-r from-[#4f7df3] to-[#8b5cf6] rounded-xl blur-lg opacity-30"></div>
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold bg-gradient-to-r from-[#4f7df3] to-[#8b5cf6] bg-clip-text text-transparent">
+                  Codixly Solutions
+                </h2>
+                <p className="text-[#94a3b8] text-sm">Innovative Technology Partners</p>
+              </div>
             </div>
-            <h2 className="text-xl font-bold text-white">Codixly Solutions</h2>
+            <p className="text-[#94a3b8] leading-relaxed mb-6 max-w-md">
+              Transforming businesses through cutting-edge AI solutions, full-stack development, and innovative technology implementations. Your success is our mission.
+            </p>
+            
+            {/* Social Media Icons */}
+            <div className="flex items-center gap-4">
+              <span className="text-[#94a3b8] text-sm font-medium">Follow us:</span>
+              <div className="flex gap-3">
+                {socialIcons.map((social) => {
+                  const IconComponent = social.icon;
+                  return (
+                    <motion.a
+                      key={social.label}
+                      href={social.href}
+                      className="group relative p-3 bg-gradient-to-br from-[#252a3a] to-[#1e293b] rounded-xl border border-[#334155] hover:border-opacity-50 transition-all duration-300 overflow-hidden"
+                      whileHover={{ scale: 1.1, y: -2 }}
+                      whileTap={{ scale: 0.95 }}
+                      style={{
+                        borderColor: `${social.color}30`,
+                      }}
+                    >
+                      <div 
+                        className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-300"
+                        style={{
+                          background: `linear-gradient(135deg, ${social.color}40, transparent)`,
+                        }}
+                      ></div>
+                      <IconComponent 
+                        className="text-lg text-[#94a3b8] group-hover:transition-colors duration-300 relative z-10" 
+                        style={{
+                          color: social.color,
+                        }}
+                      />
+                      <div 
+                        className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                        style={{
+                          boxShadow: `0 0 20px ${social.color}30`,
+                        }}
+                      ></div>
+                    </motion.a>
+                  );
+                })}
+              </div>
+            </div>
           </div>
-        </div>
 
-        {/* Navigation Links */}
-        <nav className="flex flex-wrap justify-center gap-6 text-sm font-medium">
-          {[
-            "Home",
-            "Services",
-            "Technologies",
-            "Projects",
-            "Experts",
-            "Careers",
-            "About Us",
-            "Contact",
-          ].map((link) => (
-            <a
-              key={link}
-              href="#"
-              className="hover:text-blue-400 transition-colors duration-300"
+          {/* Quick Links */}
+          <motion.div variants={itemVariants}>
+            <div className="flex items-center gap-2 mb-6">
+              <HiSparkles className="text-[#4f7df3] text-xl" />
+              <h3 className="text-lg font-semibold text-white">Quick Links</h3>
+            </div>
+            <nav className="space-y-3">
+              {navigationLinks.map((link) => (
+                <motion.a
+                  key={link.name}
+                  href={link.href}
+                  className="block text-[#94a3b8] hover:text-[#4f7df3] transition-colors duration-300 hover:translate-x-1 transform"
+                  whileHover={{ x: 4 }}
+                >
+                  {link.name}
+                </motion.a>
+              ))}
+            </nav>
+          </motion.div>
+
+          {/* Contact Info */}
+          <motion.div variants={itemVariants}>
+            <div className="flex items-center gap-2 mb-6">
+              <HiSparkles className="text-[#8b5cf6] text-xl" />
+              <h3 className="text-lg font-semibold text-white">Get in Touch</h3>
+            </div>
+            <div className="space-y-4">
+              {contactInfo.map((contact, index) => {
+                const IconComponent = contact.icon;
+                return (
+                  <motion.a
+                    key={index}
+                    href={contact.href}
+                    className="flex items-center gap-3 text-[#94a3b8] hover:text-[#4f7df3] transition-colors duration-300 group"
+                    whileHover={{ x: 4 }}
+                  >
+                    <div className="p-2 bg-gradient-to-br from-[#252a3a] to-[#1e293b] rounded-lg border border-[#334155] group-hover:border-[#4f7df3]/50 transition-all duration-300">
+                      <IconComponent className="text-[#4f7df3]" />
+                    </div>
+                    <span className="text-sm">{contact.text}</span>
+                  </motion.a>
+                );
+              })}
+            </div>
+          </motion.div>
+        </motion.div>
+
+        {/* Divider */}
+        <motion.div 
+          className="h-px bg-gradient-to-r from-transparent via-[#334155] to-transparent mb-8"
+          variants={itemVariants}
+        ></motion.div>
+
+        {/* Bottom Section */}
+        <motion.div 
+          className="flex flex-col md:flex-row items-center justify-between gap-6"
+          variants={itemVariants}
+        >
+          {/* Copyright */}
+          <div className="flex items-center gap-2">
+            <span className="text-[#94a3b8] text-sm">
+              © {new Date().getFullYear()} Codixly Solutions. All rights reserved.
+            </span>
+          </div>
+
+          {/* Policy Links */}
+          <div className="flex items-center gap-6 text-sm">
+            <motion.a 
+              href="#" 
+              className="text-[#94a3b8] hover:text-[#4f7df3] transition-colors duration-300"
+              whileHover={{ y: -1 }}
             >
-              {link}
-            </a>
-          ))}
-        </nav>
+              Privacy Policy
+            </motion.a>
+            <span className="text-[#334155]">•</span>
+            <motion.a 
+              href="#" 
+              className="text-[#94a3b8] hover:text-[#4f7df3] transition-colors duration-300"
+              whileHover={{ y: -1 }}
+            >
+              Terms of Service
+            </motion.a>
+            <span className="text-[#334155]">•</span>
+            <motion.a 
+              href="#" 
+              className="text-[#94a3b8] hover:text-[#4f7df3] transition-colors duration-300"
+              whileHover={{ y: -1 }}
+            >
+              Cookie Policy
+            </motion.a>
+          </div>
+
+          {/* Made with Love */}
+          <div className="flex items-center gap-2 text-sm text-[#94a3b8]">
+            <span>Made with</span>
+            <motion.span 
+              className="text-red-400"
+              animate={{ scale: [1, 1.2, 1] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
+              ♥
+            </motion.span>
+            <span>in India</span>
+          </div>
+        </motion.div>
       </div>
-
-      {/* Divider */}
-      <div className="my-6 border-t border-gray-700" />
-
-      {/* Contact Info */}
-      <div className="flex flex-col items-center gap-4 md:flex-row md:justify-center md:gap-12 text-sm">
-        <div className="flex items-center space-x-2">
-          <MdEmail className="text-blue-400" />
-          <span>connect@codixlysolutions.in</span>
-        </div>
-        <div className="flex items-center space-x-2">
-          <MdPhone className="text-blue-400" />
-          <span>+91 863 017 2681</span>
-        </div>
-        <div className="flex items-center space-x-2">
-          <MdLocationOn className="text-blue-400" />
-          <span>Ahmedabad</span>
-        </div>
-      </div>
-
-      {/* Divider */}
-      <div className="my-6 border-t border-gray-700" />
-
-      {/* Bottom Section */}
-      <div className="flex flex-col items-center justify-between md:flex-row md:items-center">
-        {/* Social Icons */}
-        <div className="flex space-x-4 mb-4 md:mb-0">
-          <a
-            href="#"
-            className="p-2 bg-[#1e293b] rounded-full hover:bg-blue-500 transition-colors"
-          >
-            <FaFacebookF className="text-lg" />
-          </a>
-          <a
-            href="#"
-            className="p-2 bg-[#1e293b] rounded-full hover:bg-blue-500 transition-colors"
-          >
-            <FaTwitter className="text-lg" />
-          </a>
-          <a
-            href="#"
-            className="p-2 bg-[#1e293b] rounded-full hover:bg-blue-500 transition-colors"
-          >
-            <FaLinkedinIn className="text-lg" />
-          </a>
-        </div>
-
-        {/* Copyright */}
-        <p className="text-xs text-gray-400">
-          © 2025 Codixly Solutions. All rights reserved.
-        </p>
-
-        {/* Policy Links */}
-        <div className="flex space-x-4 mt-4 md:mt-0 text-xs text-gray-400">
-          <a href="#" className="hover:text-blue-400">
-            Privacy Policy
-          </a>
-          <span>|</span>
-          <a href="#" className="hover:text-blue-400">
-            Terms of Service
-          </a>
-        </div>
-      </div>
-    </footer>
+    </motion.footer>
   );
 };
 

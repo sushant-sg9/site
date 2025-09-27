@@ -28,17 +28,17 @@ const Navbar: React.FC = () => {
   return (
     <>
       {/* Fixed Navbar */}
-      <nav className="w-full bg-primary-900 text-text-primary px-6 py-3 flex items-center justify-between shadow-md fixed top-0 left-0 right-0 z-50">
+      <nav className="w-full bg-[#1a1d29] text-white px-6 py-3 flex items-center justify-between shadow-lg border-b border-[#334155] fixed top-0 left-0 right-0 z-50">
       {/* Logo */}
       <div className="flex items-center space-x-3">
-        <FaRobot className="w-8 h-8 text-accent-blue" />
+        <FaRobot className="w-8 h-8 text-[#4f7df3]" />
         <a 
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick('#home');
           }}
-          className="font-bold text-xl bg-gradient-to-r from-accent-blue to-accent-purple bg-clip-text text-transparent"
+          className="font-bold text-xl bg-gradient-to-r from-[#4f7df3] to-[#8b5cf6] bg-clip-text text-transparent"
         >
           Codixly Solutions
         </a>
@@ -55,10 +55,10 @@ const Navbar: React.FC = () => {
                   e.preventDefault();
                   handleNavClick(link.href);
                 }}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
                   activeLink === link.href
-                    ? 'bg-primary-700 text-white'
-                    : 'text-text-secondary hover:text-text-primary hover:bg-primary-800/50'
+                    ? 'bg-white text-[#1a1d29] shadow-md'
+                    : 'text-white hover:text-[#4f7df3] hover:bg-[#252a3a]'
                 }`}
               >
                 {link.name}
@@ -71,7 +71,7 @@ const Navbar: React.FC = () => {
       {/* Mobile menu button */}
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="md:hidden p-2 text-text-secondary hover:text-text-primary focus:outline-none"
+        className="md:hidden p-2 text-white hover:text-[#4f7df3] focus:outline-none transition-colors duration-300"
         aria-label="Toggle menu"
       >
         {isOpen ? (
@@ -83,7 +83,7 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-primary-900/95 backdrop-blur-sm shadow-lg p-4">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-[#1a1d29]/95 backdrop-blur-sm shadow-lg border-t border-[#334155] p-4">
           <ul className="flex flex-col space-y-2">
             {navLinks.map((link) => (
               <li key={link.name}>
@@ -93,10 +93,10 @@ const Navbar: React.FC = () => {
                     e.preventDefault();
                     handleNavClick(link.href);
                   }}
-                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-all duration-300 ${
                     activeLink === link.href
-                      ? 'bg-primary-700 text-white'
-                      : 'text-text-secondary hover:text-text-primary hover:bg-primary-800/50'
+                      ? 'bg-white text-[#1a1d29] shadow-md'
+                      : 'text-white hover:text-[#4f7df3] hover:bg-[#252a3a]'
                   }`}
                 >
                   {link.name}
