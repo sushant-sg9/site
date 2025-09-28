@@ -2,6 +2,7 @@ import React from "react";
 import { FaFacebookF, FaTwitter, FaLinkedinIn } from "react-icons/fa";
 import { MdEmail, MdPhone, MdLocationOn } from "react-icons/md";
 
+
 const Footer: React.FC = () => {
   return (
     <footer className="bg-[#0f172a] text-gray-300 pt-12 pb-6 px-6 md:px-12 lg:px-20">
