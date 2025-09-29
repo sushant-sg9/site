@@ -36,7 +36,7 @@ const services: Service[] = [
   {
     id: 4,
     icon: <FaRobot className="text-4xl" />,
-    title: "Web Development",
+    title: "Website Development",
     description:
       "Modern, responsive websites and web applications built with cutting-edge technologies for optimal performance and user experience.",
   },
