@@ -12,6 +12,7 @@ import {
 import { MdEmail, MdPhone, MdLocationOn } from "react-icons/md";
 import { HiSparkles } from "react-icons/hi2";
 
+
 const Footer: React.FC = () => {
   // Animation variants
   const footerVariants: Variants = {
