@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
-import { FaQuoteLeft, FaStar, FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { FaQuoteLeft, FaStar } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi2";
 
 type Testimonial = {
@@ -168,24 +168,18 @@ const Testimonial: React.FC = () => {
     },
   };
 
-  const handlePrevious = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-    setIsAutoPlaying(false);
-  };
 
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-    setIsAutoPlaying(false);
-  };
 
   const getCardPosition = (index: number) => {
     const diff = index - currentIndex;
     const totalCards = testimonials.length;
     
     if (diff === 0) return 0; // Center card
-    if (diff === 1 || diff === -(totalCards - 1)) return 1; // Right card
-    if (diff === -1 || diff === totalCards - 1) return -1; // Left card
-    return diff > 0 ? 2 : -2; // Far cards
+    if (diff === 1 || diff === -(totalCards - 1)) return 1; // Right card 1
+    if (diff === -1 || diff === totalCards - 1) return -1; // Left card 1
+    if (diff === 2 || diff === -(totalCards - 2)) return 2; // Right card 2
+    if (diff === -2 || diff === totalCards - 2) return -2; // Left card 2
+    return diff > 0 ? 3 : -3; // Far cards
   };
 
   const renderStars = (rating: number) => {
@@ -240,7 +234,7 @@ const Testimonial: React.FC = () => {
             {testimonials.map((testimonial, index) => {
               const position = getCardPosition(index);
               const isCenter = position === 0;
-              const isVisible = Math.abs(position) <= 1;
+              const isVisible = Math.abs(position) <= 2;
               
               if (!isVisible) return null;
 
@@ -251,10 +245,10 @@ const Testimonial: React.FC = () => {
                     isCenter ? 'z-20' : 'z-10'
                   }`}
                   animate={{
-                    x: position * 250,
-                    scale: isCenter ? 0.85 : 0.65, // Reduced center card size and side cards more
-                    opacity: isCenter ? 1 : 0.3, // 70% hidden (30% visible)
-                    filter: isCenter ? 'blur(0px)' : 'blur(3px)', // Increased blur
+                    x: position * 200,
+                    scale: isCenter ? 0.85 : Math.abs(position) === 1 ? 0.65 : 0.55, // Center, first side, second side
+                    opacity: isCenter ? 1 : Math.abs(position) === 1 ? 0.3 : 0.15, // Different opacity for different positions
+                    filter: isCenter ? 'blur(0px)' : Math.abs(position) === 1 ? 'blur(1px)' : 'blur(2px)', // Reduced blur for better visibility
                   }}
                   transition={{
                     duration: 0.5, // Faster transition
@@ -340,19 +334,9 @@ const Testimonial: React.FC = () => {
             })}
           </div>
 
-          {/* Navigation Buttons */}
-          <div className="flex justify-center items-center gap-4 mt-12">
-            <motion.button
-              onClick={handlePrevious}
-              className="group p-3 bg-gradient-to-r from-[#252a3a] to-[#1e293b] rounded-full border border-[#334155] hover:border-[#4f7df3] transition-all duration-300 shadow-lg hover:shadow-xl"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <FaChevronLeft className="text-[#94a3b8] group-hover:text-[#4f7df3] transition-colors duration-300" />
-            </motion.button>
-            
-            {/* Dots Indicator */}
-            <div className="flex items-center gap-2 mx-6">
+          {/* Dots Indicator */}
+          <div className="flex justify-center items-center mt-12">
+            <div className="flex items-center gap-2">
               {testimonials.map((_, index) => (
                 <button
                   key={index}
@@ -368,15 +352,6 @@ const Testimonial: React.FC = () => {
                 />
               ))}
             </div>
-            
-            <motion.button
-              onClick={handleNext}
-              className="group p-3 bg-gradient-to-r from-[#252a3a] to-[#1e293b] rounded-full border border-[#334155] hover:border-[#4f7df3] transition-all duration-300 shadow-lg hover:shadow-xl"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <FaChevronRight className="text-[#94a3b8] group-hover:text-[#4f7df3] transition-colors duration-300" />
-            </motion.button>
           </div>
         </motion.div>
       </div>

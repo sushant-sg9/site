@@ -8,7 +8,6 @@ import {
   FaClock,
   FaPaperPlane,
   FaUser,
-  FaBuilding,
   FaComments
 } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi2";
@@ -16,9 +15,7 @@ import { HiSparkles } from "react-icons/hi2";
 type FormData = {
   name: string;
   email: string;
-  company: string;
   phone: string;
-  subject: string;
   message: string;
   service: string;
 };
@@ -34,9 +31,7 @@ const Contact: React.FC = () => {
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
-    company: "",
     phone: "",
-    subject: "",
     message: "",
     service: "",
   });
@@ -133,9 +128,7 @@ const Contact: React.FC = () => {
       setFormData({
         name: "",
         email: "",
-        company: "",
         phone: "",
-        subject: "",
         message: "",
         service: "",
       });
@@ -281,22 +274,6 @@ const Contact: React.FC = () => {
                     />
                   </div>
 
-                  {/* Company */}
-                  <div>
-                    <label className="block text-sm font-medium text-white mb-2">
-                      <FaBuilding className="inline mr-2 text-[#4f7df3]" />
-                      Company Name
-                    </label>
-                    <input
-                      type="text"
-                      name="company"
-                      value={formData.company}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-[#1e293b] border border-[#334155] rounded-xl text-white placeholder-[#64748b] focus:border-[#4f7df3] focus:ring-2 focus:ring-[#4f7df3]/20 transition-all duration-300"
-                      placeholder="Enter your company name"
-                    />
-                  </div>
-
                   {/* Phone */}
                   <div>
                     <label className="block text-sm font-medium text-white mb-2">
@@ -333,22 +310,6 @@ const Contact: React.FC = () => {
                       </option>
                     ))}
                   </select>
-                </div>
-
-                {/* Subject */}
-                <div>
-                  <label className="block text-sm font-medium text-white mb-2">
-                    Subject *
-                  </label>
-                  <input
-                    type="text"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full px-4 py-3 bg-[#1e293b] border border-[#334155] rounded-xl text-white placeholder-[#64748b] focus:border-[#4f7df3] focus:ring-2 focus:ring-[#4f7df3]/20 transition-all duration-300"
-                    placeholder="Enter the subject of your inquiry"
-                  />
                 </div>
 
                 {/* Message */}
