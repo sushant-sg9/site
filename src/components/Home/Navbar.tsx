@@ -8,10 +8,7 @@ const Navbar: React.FC = () => {
   const navLinks = [
     { name: "Home", href: "#home" },
     { name: "Services", href: "#services" },
-    { name: "Technologies", href: "#technologies" },
     { name: "Projects", href: "#projects" },
-    { name: "Experts", href: "#experts" },
-    { name: "Careers", href: "#careers" },
     { name: "About Us", href: "#about" },
     { name: "Contact", href: "#contact" },
   ];

@@ -114,13 +114,18 @@ const Master: React.FC = () => {
 
   return (
     <motion.section 
-      className="bg-[#1a1d29] text-white py-20 px-6 md:px-16 lg:px-24"
+      className="w-full min-h-screen bg-[#1a1d29] text-white py-20 px-6 md:px-16 lg:px-24"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
       variants={sectionVariants}
+      style={{
+        backgroundColor: '#1a1d29',
+        minHeight: '100vh',
+        width: '100%',
+      }}
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto w-full">
         {/* Section Header */}
         <motion.div 
           className="flex items-center justify-between mb-16"
@@ -166,7 +171,7 @@ const Master: React.FC = () => {
         </motion.div>
 
         {/* Technologies Grid */}
-        <div className="grid gap-8 md:gap-6 lg:gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 md:gap-6 lg:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full">
           {technologies.map((tech) => (
             <motion.div
               key={tech.id}
@@ -176,7 +181,7 @@ const Master: React.FC = () => {
                 scale: 1.02,
                 transition: { duration: 0.3 },
               }}
-              className="group relative bg-gradient-to-br from-[#252a3a] to-[#1e293b] rounded-2xl p-6 shadow-xl border border-[#334155] hover:border-opacity-50 transition-all duration-300 overflow-hidden"
+              className="group relative bg-gradient-to-br from-[#252a3a] to-[#1e293b] rounded-2xl p-6 shadow-xl border border-[#334155] hover:border-opacity-50 transition-all duration-300 overflow-hidden w-full"
               style={{
                 borderColor: `${tech.color}30`,
               }}

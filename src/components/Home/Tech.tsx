@@ -1,6 +1,6 @@
 // src/components/TechStack.tsx
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useAnimation, useInView } from "framer-motion";
 import type { Variants } from "framer-motion";
 import { FaReact, FaNodeJs, FaJava, FaAndroid } from "react-icons/fa";
 import {
@@ -35,6 +35,12 @@ const techs: Tech[] = [
 ];
 
 const TechStack: React.FC = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [centerIndex, setCenterIndex] = useState<number | null>(null);
+  const [clickedIndex, setClickedIndex] = useState<number | null>(null);
+  const controls = useAnimation();
+  const isInView = useInView(containerRef, { once: true, amount: 0.3 });
+
   // Animation variants
   const sectionVariants: Variants = {
     hidden: { opacity: 0, y: 50 },
@@ -73,6 +79,49 @@ const TechStack: React.FC = () => {
   // Create duplicated array for seamless scrolling
   const duplicatedTechs = [...techs, ...techs, ...techs];
 
+  // Function to detect which icon is in center
+  const detectCenterIcon = () => {
+    if (!containerRef.current) return;
+    
+    const container = containerRef.current;
+    const containerRect = container.getBoundingClientRect();
+    const containerCenter = containerRect.left + containerRect.width / 2;
+    
+    const icons = container.querySelectorAll('.tech-icon');
+    let closestIndex = null;
+    let closestDistance = Infinity;
+    
+    icons.forEach((icon, index) => {
+      const iconRect = icon.getBoundingClientRect();
+      const iconCenter = iconRect.left + iconRect.width / 2;
+      const distance = Math.abs(iconCenter - containerCenter);
+      
+      if (distance < closestDistance && distance < 100) { // Within 100px of center
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+    
+    setCenterIndex(closestIndex);
+  };
+
+  // Handle icon click
+  const handleIconClick = (index: number) => {
+    setClickedIndex(index);
+    setTimeout(() => setClickedIndex(null), 600); // Reset after animation
+  };
+
+  useEffect(() => {
+    const interval = setInterval(detectCenterIcon, 100); // Check every 100ms
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    if (isInView) {
+      controls.start("visible");
+    }
+  }, [isInView, controls]);
+
   return (
     <motion.section 
       className="w-full bg-[#1a1d29] py-16 px-4"
@@ -98,6 +147,7 @@ const TechStack: React.FC = () => {
 
         {/* Continuous Scrolling Icons */}
         <motion.div 
+          ref={containerRef}
           className="relative overflow-hidden"
           variants={scrollingVariants}
         >
@@ -111,40 +161,129 @@ const TechStack: React.FC = () => {
               repeat: Infinity,
               ease: "linear",
             }}
+            style={{
+              backfaceVisibility: 'hidden',
+              transform: 'translateZ(0)',
+              willChange: 'transform',
+            }}
           >
-            {duplicatedTechs.map((tech, index) => (
-              <motion.div
-                key={`${tech.name}-${index}`}
-                className="flex-shrink-0 cursor-pointer group relative"
-                whileHover={{
-                  scale: 1.2,
-                  rotate: [0, -5, 5, -5, 0],
-                  transition: { duration: 0.4 },
-                }}
-                style={{
-                  color: getIconColor(tech.name),
-                }}
-              >
+            {duplicatedTechs.map((tech, index) => {
+              const isCenterIcon = centerIndex === index;
+              const isClicked = clickedIndex === index;
+              
+              return (
                 <motion.div
-                  className="text-5xl md:text-6xl transition-all duration-300"
+                  key={`${tech.name}-${index}`}
+                  className="tech-icon flex-shrink-0 cursor-pointer group relative"
+                  onClick={() => handleIconClick(index)}
                   whileHover={{
-                    filter: "drop-shadow(0 0 20px currentColor)",
+                    scale: 1.15,
+                    transition: { type: "spring", stiffness: 400, damping: 25 },
+                  }}
+                  whileTap={{
+                    scale: 0.95,
+                    transition: { type: "spring", stiffness: 600, damping: 30 },
+                  }}
+                  animate={{
+                    scale: isCenterIcon ? 1.2 : isClicked ? 1.3 : 1,
+                    y: isCenterIcon ? -8 : isClicked ? -15 : 0,
+                    rotateY: isClicked ? 360 : 0,
+                  }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 300,
+                    damping: 20,
+                    mass: 0.8,
+                  }}
+                  style={{
+                    color: getIconColor(tech.name),
+                    zIndex: isCenterIcon || isClicked ? 30 : 10,
+                    backfaceVisibility: 'hidden',
+                    transform: 'translateZ(0)',
+                    willChange: 'transform',
                   }}
                 >
-                  {tech.icon}
+                  <motion.div
+                    className="text-5xl md:text-6xl relative"
+                    style={{
+                      filter: isCenterIcon || isClicked 
+                        ? `drop-shadow(0 0 15px ${getIconColor(tech.name)}80)`
+                        : 'none',
+                      transition: 'filter 0.3s ease-out',
+                      backfaceVisibility: 'hidden',
+                      transform: 'translateZ(0)',
+                      willChange: 'transform, filter',
+                    }}
+                  >
+                    {tech.icon}
+                    
+                    {/* Pulse effect for center and clicked icons */}
+                    {(isCenterIcon || isClicked) && (
+                      <motion.div
+                        className="absolute inset-0 rounded-full pointer-events-none"
+                        style={{
+                          background: `radial-gradient(circle, ${getIconColor(tech.name)}15 0%, transparent 60%)`,
+                          backfaceVisibility: 'hidden',
+                          transform: 'translateZ(0)',
+                        }}
+                        animate={{
+                          scale: [1, 1.4],
+                          opacity: [0.6, 0],
+                        }}
+                        transition={{
+                          duration: 0.6,
+                          ease: "easeOut",
+                          repeat: Infinity,
+                          repeatDelay: 0.2,
+                        }}
+                      />
+                    )}
+                  </motion.div>
+                  
+                  {/* Enhanced Tooltip */}
+                  <motion.div
+                    className="absolute -bottom-12 left-1/2 transform -translate-x-1/2 bg-[#252a3a] text-white text-sm px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap z-40 border border-[#334155]"
+                    initial={{ opacity: 0, y: -5 }}
+                    whileHover={{ opacity: 1, y: 0 }}
+                    animate={{
+                      opacity: isCenterIcon ? 1 : undefined,
+                      y: isCenterIcon ? 0 : undefined,
+                      scale: isCenterIcon ? 1.1 : 1,
+                    }}
+                    style={{
+                      boxShadow: isCenterIcon ? `0 0 20px ${getIconColor(tech.name)}40` : undefined,
+                    }}
+                  >
+                    {tech.name}
+                    <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-[#252a3a] border-l border-t border-[#334155] rotate-45"></div>
+                  </motion.div>
+                  
+                  {/* Click ripple effect */}
+                  {isClicked && (
+                    <motion.div
+                      className="absolute inset-0 rounded-full border-2 pointer-events-none"
+                      style={{
+                        borderColor: getIconColor(tech.name),
+                        backfaceVisibility: 'hidden',
+                        transform: 'translateZ(0)',
+                      }}
+                      initial={{
+                        scale: 1,
+                        opacity: 0.7,
+                      }}
+                      animate={{
+                        scale: 2.2,
+                        opacity: 0,
+                      }}
+                      transition={{
+                        duration: 0.5,
+                        ease: "easeOut",
+                      }}
+                    />
+                  )}
                 </motion.div>
-                
-                {/* Tooltip */}
-                <motion.div
-                  className="absolute -bottom-12 left-1/2 transform -translate-x-1/2 bg-[#252a3a] text-white text-sm px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap z-20 border border-[#334155]"
-                  initial={{ opacity: 0, y: -5 }}
-                  whileHover={{ opacity: 1, y: 0 }}
-                >
-                  {tech.name}
-                  <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-[#252a3a] border-l border-t border-[#334155] rotate-45"></div>
-                </motion.div>
-              </motion.div>
-            ))}
+              );
+            })}
           </motion.div>
           
           {/* Gradient Overlays for smooth edges */}
