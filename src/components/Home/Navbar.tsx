@@ -9,7 +9,7 @@ const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: "Home", href: "/", type: "page" },
-    { name: "Services", href: "#services", type: "section" },
+    { name: "Services", href: "/services", type: "page" },
     { name: "Projects", href: "/projects", type: "page" },
     { name: "About Us", href: "/about-us", type: "page" },
     { name: "Contact", href: "/contact-us", type: "page" },

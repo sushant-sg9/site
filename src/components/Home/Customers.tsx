@@ -50,7 +50,7 @@ const Customers = () => {
 
   return (
     <section className="py-16 bg-[#1a1d29] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
         {/* Header */}
         <div className="text-center mb-12">
           <motion.h2 
