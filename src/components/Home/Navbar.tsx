@@ -10,7 +10,7 @@ const Navbar: React.FC = () => {
     { name: "Services", href: "#services" },
     { name: "Projects", href: "#projects" },
     { name: "About Us", href: "#about" },
-    { name: "Contact", href: "#contact" },
+    { name: "Contact", href: "/contact-us" },
   ];
 
   const handleNavClick = (href: string) => {

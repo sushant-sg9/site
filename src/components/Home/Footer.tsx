@@ -47,14 +47,12 @@ const Footer: React.FC = () => {
   ];
 
   const navigationLinks = [
-    { name: "Home", href: "#home" },
-    { name: "Services", href: "#services" },
-    { name: "Technologies", href: "#technologies" },
-    { name: "Projects", href: "#projects" },
-    { name: "Experts", href: "#experts" },
-    { name: "Careers", href: "#careers" },
-    { name: "About Us", href: "#about" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", href: "/" },
+    { name: "Privacy Policies", href: "/privacy" },
+    { name: "Terms and Conditions", href: "/terms" },
+    { name: "Careers", href: "/" },
+    { name: "About Us", href: "/about-us" },
+    { name: "Contact", href: "/contact-us" },
   ];
 
   const contactInfo = [
