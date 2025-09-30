@@ -4,6 +4,7 @@ import Privacy from '../pages/Privacy';
 import Terms from '../pages/Terms';
 import About from '../pages/About';
 import Contactus from '../pages/Contactus';
+import Projects from '../pages/Projects';
 
 const router = createBrowserRouter([
   {
@@ -27,6 +28,11 @@ const router = createBrowserRouter([
   {
     path:"/contact-us",
     element:<Contactus/>
+    
+  },
+  {
+    path:"/projects",
+    element:<Projects/>
     
   }
 ]);

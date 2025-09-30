@@ -1,5 +1,6 @@
 import CEO from '../components/Home/CEO'
 import Contact from '../components/Home/Contact'
+import Customers from '../components/Home/Customers'
 import Footer from '../components/Home/Footer'
 import Hero from '../components/Home/Hero'
 import Master from '../components/Home/Master'
@@ -13,17 +14,20 @@ function Home() {
   return (
     <>
     
-      <Navbar />
+   <div className="bg-[#1a1d29] scroll-smooth">
+       <Navbar />
       <Hero />
       <TechStack />
       <Services />
       <Master />
       <Projects/>
+      <Customers/>
       <CEO/>
       <Testimonial/>
       <Contact/>
       
       <Footer />
+   </div>
     </>
   )
 }

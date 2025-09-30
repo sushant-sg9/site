@@ -1,24 +1,52 @@
 import React, { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { FaRobot, FaBars, FaTimes } from "react-icons/fa";
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeLink, setActiveLink] = useState("#home");
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "Services", href: "#services" },
-    { name: "Projects", href: "#projects" },
-    { name: "About Us", href: "#about" },
-    { name: "Contact", href: "/contact-us" },
+    { name: "Home", href: "/", type: "page" },
+    { name: "Services", href: "#services", type: "section" },
+    { name: "Projects", href: "/projects", type: "page" },
+    { name: "About Us", href: "/about-us", type: "page" },
+    { name: "Contact", href: "/contact-us", type: "page" },
   ];
 
-  const handleNavClick = (href: string) => {
-    setActiveLink(href);
+  const handleNavClick = (href: string, type: string) => {
     setIsOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    
+    if (type === "page") {
+      // Navigate to different page using React Router
+      navigate(href);
+    } else if (type === "section") {
+      // Handle section scrolling within the home page
+      if (location.pathname !== "/") {
+        // If not on home page, navigate to home first, then scroll
+        navigate("/");
+        setTimeout(() => {
+          const element = document.querySelector(href);
+          if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 100);
+      } else {
+        // If on home page, just scroll to section
+        const element = document.querySelector(href);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }
+  };
+
+  const isActiveLink = (href: string, type: string) => {
+    if (type === "page") {
+      return location.pathname === href;
+    } else {
+      return location.pathname === "/" && location.hash === href;
     }
   };
 
@@ -29,16 +57,12 @@ const Navbar: React.FC = () => {
       {/* Logo */}
       <div className="flex items-center space-x-3">
         <FaRobot className="w-8 h-8 text-[#4f7df3]" />
-        <a 
-          href="#home"
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavClick('#home');
-          }}
-          className="font-bold text-xl bg-gradient-to-r from-[#4f7df3] to-[#8b5cf6] bg-clip-text text-transparent"
+        <button 
+          onClick={() => handleNavClick("/", "page")}
+          className="font-bold text-xl bg-gradient-to-r from-[#4f7df3] to-[#8b5cf6] bg-clip-text text-transparent hover:opacity-80 transition-opacity"
         >
           Codixly Solutions
-        </a>
+        </button>
       </div>
 
       {/* Desktop Navigation */}
@@ -46,20 +70,16 @@ const Navbar: React.FC = () => {
         <ul className="flex items-center space-x-1">
           {navLinks.map((link) => (
             <li key={link.name}>
-              <a
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(link.href);
-                }}
+              <button
+                onClick={() => handleNavClick(link.href, link.type)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
-                  activeLink === link.href
+                  isActiveLink(link.href, link.type)
                     ? 'bg-white text-[#1a1d29] shadow-md'
                     : 'text-white hover:text-[#4f7df3] hover:bg-[#252a3a]'
                 }`}
               >
                 {link.name}
-              </a>
+              </button>
             </li>
           ))}
         </ul>
@@ -84,20 +104,16 @@ const Navbar: React.FC = () => {
           <ul className="flex flex-col space-y-2">
             {navLinks.map((link) => (
               <li key={link.name}>
-                <a
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(link.href);
-                  }}
-                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-all duration-300 ${
-                    activeLink === link.href
+                <button
+                  onClick={() => handleNavClick(link.href, link.type)}
+                  className={`block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-all duration-300 ${
+                    isActiveLink(link.href, link.type)
                       ? 'bg-white text-[#1a1d29] shadow-md'
                       : 'text-white hover:text-[#4f7df3] hover:bg-[#252a3a]'
                   }`}
                 >
                   {link.name}
-                </a>
+                </button>
               </li>
             ))}
           </ul>
