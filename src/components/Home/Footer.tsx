@@ -42,7 +42,7 @@ const Footer: React.FC = () => {
     { icon: FaTwitter, href: "#", color: "#1DA1F2", label: "Twitter" },
     { icon: FaLinkedinIn, href: "#", color: "#0A66C2", label: "LinkedIn" },
     { icon: FaInstagram, href: "#", color: "#E4405F", label: "Instagram" },
-    { icon: FaGithub, href: "#", color: "#333333", label: "GitHub" },
+    { icon: FaGithub, href: "#", color: "#ffffff", label: "GitHub" },
   ];
 
   const navigationLinks = [
@@ -113,29 +113,38 @@ const Footer: React.FC = () => {
                     <motion.a
                       key={social.label}
                       href={social.href}
-                      className="group relative p-3 bg-gradient-to-br from-[#252a3a] to-[#1e293b] rounded-xl border border-[#334155] hover:border-opacity-50 transition-all duration-300 overflow-hidden"
-                      whileHover={{ scale: 1.1, y: -2 }}
+                      className="group relative p-3 rounded-xl transition-all duration-300 overflow-hidden transform hover:scale-110 hover:-translate-y-1"
+                      whileHover={{ scale: 1.15, y: -3 }}
                       whileTap={{ scale: 0.95 }}
                       style={{
-                        borderColor: `${social.color}30`,
+                        background: `linear-gradient(135deg, ${social.color}15, ${social.color}25)`,
+                        border: `2px solid ${social.color}40`,
+                        boxShadow: `0 4px 15px ${social.color}20`,
                       }}
                     >
+                      {/* Animated background glow */}
                       <div 
-                        className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-300"
+                        className="absolute inset-0 opacity-0 group-hover:opacity-30 transition-all duration-300 animate-pulse"
                         style={{
-                          background: `linear-gradient(135deg, ${social.color}40, transparent)`,
+                          background: `radial-gradient(circle, ${social.color}60, transparent 70%)`,
                         }}
                       ></div>
+                      
+                      {/* Icon with vibrant colors */}
                       <IconComponent 
-                        className="text-lg text-[#94a3b8] group-hover:transition-colors duration-300 relative z-10" 
+                        className="text-xl relative z-10 transition-all duration-300 group-hover:scale-110" 
                         style={{
                           color: social.color,
+                          filter: 'brightness(1.2) saturate(1.3)',
                         }}
                       />
+                      
+                      {/* Enhanced hover glow effect */}
                       <div 
-                        className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                        className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 blur-sm"
                         style={{
-                          boxShadow: `0 0 20px ${social.color}30`,
+                          background: `linear-gradient(135deg, ${social.color}40, ${social.color}20)`,
+                          boxShadow: `0 0 25px ${social.color}50, inset 0 0 15px ${social.color}20`,
                         }}
                       ></div>
                     </motion.a>

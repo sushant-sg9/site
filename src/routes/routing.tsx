@@ -5,6 +5,7 @@ import Terms from '../pages/Terms';
 import About from '../pages/About';
 import Contactus from '../pages/Contactus';
 import Projects from '../pages/Projects';
+import Services from '../pages/Services';
 
 const router = createBrowserRouter([
   {
@@ -33,7 +34,10 @@ const router = createBrowserRouter([
   {
     path:"/projects",
     element:<Projects/>
-    
+  },
+  {
+    path: "/services",
+    element:<Services/>
   }
 ]);
 

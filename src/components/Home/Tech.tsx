@@ -130,7 +130,7 @@ const TechStack: React.FC = () => {
       viewport={{ once: true, amount: 0.3 }}
       variants={sectionVariants}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
         {/* Centered Heading */}
         <motion.div 
           className="text-center mb-12"
