@@ -1,11 +1,30 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { FaRobot, FaBars, FaTimes } from "react-icons/fa";
+import { FaRocket } from "react-icons/fa";
+import { BiMenuAltRight } from "react-icons/bi";
+import { IoCloseSharp } from "react-icons/io5";
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const navigate = useNavigate();
   const location = useLocation();
+
+  // Handle scroll effect and progress
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      
+      setIsScrolled(scrollTop > 10);
+      setScrollProgress(progress);
+    };
+    
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const navLinks = [
     { name: "Home", href: "/", type: "page" },
@@ -52,77 +71,132 @@ const Navbar: React.FC = () => {
 
   return (
     <>
-      {/* Fixed Navbar */}
-      <nav className="w-full bg-[#1a1d29] text-white px-6 py-3 flex items-center justify-between shadow-lg border-b border-[#334155] fixed top-0 left-0 right-0 z-50">
-      {/* Logo */}
-      <div className="flex items-center space-x-3">
-        <FaRobot className="w-8 h-8 text-[#4f7df3]" />
-        <button 
-          onClick={() => handleNavClick("/", "page")}
-          className="font-bold text-xl bg-gradient-to-r from-[#4f7df3] to-[#8b5cf6] bg-clip-text text-transparent hover:opacity-80 transition-opacity"
-        >
-          Codixly Solutions
-        </button>
+      {/* Scroll Progress Bar */}
+      <div className="fixed top-0 left-0 right-0 h-1 bg-[#1a1d29]/20 z-[60]">
+        <div 
+          className="h-full bg-gradient-to-r from-[#4f7df3] via-[#6366f1] to-[#8b5cf6] transition-all duration-150 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
       </div>
 
-      {/* Desktop Navigation */}
-      <div className="hidden md:flex items-center space-x-1">
-        <ul className="flex items-center space-x-1">
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <button
-                onClick={() => handleNavClick(link.href, link.type)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
-                  isActiveLink(link.href, link.type)
-                    ? 'bg-white text-[#1a1d29] shadow-md'
-                    : 'text-white hover:text-[#4f7df3] hover:bg-[#252a3a]'
-                }`}
-              >
-                {link.name}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* Full Screen Modern Navbar */}
+      <nav className="fixed top-0 left-0 right-0 z-50 w-full">
+        <div className={`backdrop-blur-xl transition-all duration-300 ${
+          isScrolled 
+            ? 'bg-[#1a1d29]/90 py-3'
+            : 'bg-[#1a1d29]/95 py-4'
+        }`}>
+          
+          {/* Main Content */}
+          <div className="mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            
+            {/* Clean Modern Logo */}
+            <div className="flex items-center group cursor-pointer" onClick={() => handleNavClick("/", "page")}>
+              <div className="relative mr-3">
+                <div className="relative p-2 rounded-lg bg-gradient-to-br from-[#4f7df3]/10 to-[#8b5cf6]/10 group-hover:from-[#4f7df3]/20 group-hover:to-[#8b5cf6]/20 transition-all duration-300">
+                  <FaRocket className="w-6 h-6 text-[#4f7df3] group-hover:text-white transition-colors duration-300" />
+                </div>
+              </div>
+              <div>
+                <h1 className="text-xl font-bold bg-gradient-to-r from-white to-[#4f7df3] bg-clip-text text-transparent group-hover:from-[#4f7df3] group-hover:to-[#8b5cf6] transition-all duration-500">
+                  Codixly Solutions
+                </h1>
+              </div>
+            </div>
 
-      {/* Mobile menu button */}
-      <button 
-        onClick={() => setIsOpen(!isOpen)}
-        className="md:hidden p-2 text-white hover:text-[#4f7df3] focus:outline-none transition-colors duration-300"
-        aria-label="Toggle menu"
-      >
-        {isOpen ? (
-          <FaTimes className="w-6 h-6" />
-        ) : (
-          <FaBars className="w-6 h-6" />
-        )}
-      </button>
+            {/* Clean Desktop Navigation */}
+            <div className="hidden lg:flex items-center">
+              <nav className="flex items-center space-x-8">
+                {navLinks.map((link) => (
+                  <button
+                    key={link.name}
+                    onClick={() => handleNavClick(link.href, link.type)}
+                    className={`relative cursor-pointer px-3 py-2 text-base font-medium rounded-md transition-all duration-200 ${
+                      isActiveLink(link.href, link.type)
+                        ? 'text-[#4f7df3] font-semibold'
+                        : 'text-white/90 hover:text-[#4f7df3] hover:bg-white/5'
+                    }`}
+                  >
+                    {/* Clean underline */}
+                    <div className={`absolute bottom-0 left-0 h-0.5 bg-[#4f7df3] transition-all duration-300 ${
+                      isActiveLink(link.href, link.type) 
+                        ? 'w-full opacity-100' 
+                        : 'w-0 hover:w-full opacity-0 hover:opacity-100'
+                    }`}></div>
+                    
+                    {link.name}
+                  </button>
+                ))}
+              </nav>
+              
+              {/* Simple CTA Button */}
+              <div className="ml-8">
+                <button 
+                  onClick={() => handleNavClick("/contact-us", "page")}
+                  className="cursor-pointer px-6 py-2.5 bg-gradient-to-r from-[#4f7df3] to-[#8b5cf6] hover:from-[#8b5cf6] hover:to-[#4f7df3] rounded-lg font-medium text-white transition-all duration-300 hover:shadow-lg hover:shadow-[#4f7df3]/25"
+                >
+                  Get Started
+                </button>
+              </div>
+            </div>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-[#1a1d29]/95 backdrop-blur-sm shadow-lg border-t border-[#334155] p-4">
-          <ul className="flex flex-col space-y-2">
-            {navLinks.map((link) => (
-              <li key={link.name}>
+            {/* Simple Mobile Menu Button */}
+            <button 
+              onClick={() => setIsOpen(!isOpen)}
+              className="lg:hidden p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white focus:outline-none transition-all duration-300"
+              aria-label="Toggle menu"
+            >
+              {isOpen ? (
+                <IoCloseSharp className="w-6 h-6" />
+              ) : (
+                <BiMenuAltRight className="w-6 h-6" />
+              )}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Clean Mobile Menu */}
+      <div className={`lg:hidden fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        isOpen ? 'translate-y-0' : '-translate-y-full'
+      }`}>
+        <div className={`bg-[#1a1d29]/95 backdrop-blur-xl shadow-xl transition-all duration-300 ${
+          isScrolled ? 'pt-16' : 'pt-20'
+        }`}>
+          <div className="px-4 py-6">
+            <nav className="space-y-4">
+              {navLinks.map((link) => (
                 <button
+                  key={link.name}
                   onClick={() => handleNavClick(link.href, link.type)}
-                  className={`block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-all duration-300 ${
+                  className={`block w-full text-left px-4 py-3 rounded-lg text-lg font-medium cursor-pointer transition-all duration-200 ${
                     isActiveLink(link.href, link.type)
-                      ? 'bg-white text-[#1a1d29] shadow-md'
-                      : 'text-white hover:text-[#4f7df3] hover:bg-[#252a3a]'
+                      ? 'text-[#4f7df3] bg-white/5 font-semibold'
+                      : 'text-white hover:text-[#4f7df3] hover:bg-white/5'
                   }`}
                 >
                   {link.name}
                 </button>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </nav>
+            
+            {/* Mobile CTA */}
+            <div className="mt-6 pt-6 border-t border-white/10">
+              <button 
+                onClick={() => handleNavClick("/contact-us", "page")}
+                className="cursor-pointer w-full px-6 py-3 bg-gradient-to-r from-[#4f7df3] to-[#8b5cf6] hover:from-[#8b5cf6] hover:to-[#4f7df3] rounded-lg font-medium text-white transition-all duration-300"
+              >
+                Get Started
+              </button>
+            </div>
+          </div>
         </div>
-      )}
-      </nav>
+      </div>
       
-      {/* Spacer to prevent content from being hidden behind fixed navbar */}
-      <div className="h-16"></div>
+      {/* Spacer for fixed navbar */}
+      <div className={`transition-all duration-300 ${
+        isScrolled ? 'h-16' : 'h-20'
+      }`}></div>
     </>
   );
 };
